@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodnews Boost</title>
+<style>
+:root{--bg:#090711;--panel:#14111f;--panel2:#1b1729;--text:#f5f1ff;--muted:#aaa2b8;--purple:#8b3dff;--purple2:#b45cff;--green:#36d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 10%,#28104a 0,#090711 35%);font-family:Arial,sans-serif;color:var(--text)}
+.app{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 90px}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:24px;font-weight:800}.brand span{color:var(--purple2)}.badge{padding:8px 12px;background:#231433;border:1px solid #4b2771;border-radius:20px;color:#d8b8ff;font-size:12px}
+.card{background:linear-gradient(145deg,#171323,#100e18);border:1px solid #2c2539;border-radius:18px;padding:16px;margin-top:16px;box-shadow:0 8px 30px #0005}
+h1{font-size:32px;line-height:1.05;margin:18px 0 8px}h1 span{color:var(--purple2)}p{color:var(--muted);line-height:1.5}.btn{display:block;width:100%;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--purple),var(--purple2));margin-top:12px}.ghost{background:transparent;border:1px solid #51465f;color:#fff}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tab{white-space:nowrap;padding:9px 13px;background:#181421;border-radius:10px;color:var(--muted);font-size:13px}.tab.active{background:var(--purple);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--panel2);padding:14px;border-radius:14px}.stat b{display:block;font-size:23px;margin:6px 0}.up{color:var(--green);font-size:12px}
+.chart{height:170px;border-radius:14px;background:linear-gradient(180deg,#26113f,#171323);position:relative;overflow:hidden}.chart:after{content:"";position:absolute;inset:35px 10px 18px;background:linear-gradient(150deg,transparent 0 10%,#9b4cff 10.5% 12%,transparent 12.5% 20%,#9b4cff 20.5% 22%,transparent 22.5% 30%,#9b4cff 30.5% 32%,transparent 32.5% 40%,#9b4cff 40.5% 42%,transparent 42.5% 50%,#9b4cff 50.5% 52%,transparent 52.5% 60%,#9b4cff 60.5% 62%,transparent 62.5% 70%,#9b4cff 70.5% 72%,transparent 72.5% 80%,#9b4cff 80.5% 82%,transparent 82.5%);opacity:.8}
+.tool{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #292333}.icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#51249b;font-size:21px}.tool small{color:var(--muted)}
+.input{width:100%;padding:14px;background:#0e0b15;border:1px solid #332b42;border-radius:12px;color:#fff;margin:7px 0}
+.result{min-height:95px;white-space:pre-wrap}.nav{position:fixed;bottom:0;left:0;right:0;background:#0d0a14ee;border-top:1px solid #2b2437;display:flex;justify-content:center;gap:8px;padding:10px}.nav button{background:none;border:0;color:#a99fb7;font-size:11px;padding:8px 11px}.nav button.active{color:#b96cff}
+.section{display:none}.section.active{display:block}.small{font-size:12px}.row{display:flex;justify-content:space-between;align-items:center}
+.notice{font-size:11px;color:#837a8f;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="home" class="section active">
+    <div class="top"><div class="brand">🚀 Goodnews <span>Boost</span></div><div class="badge">AI Powered</div></div>
+    <div class="card">
+      <div class="badge">TikTok Growth & Management</div>
+      <h1>Grow Smarter.<br><span>Not Harder.</span></h1>
+      <p>Plan content, generate captions, organize your posting schedule and monitor your growth.</p>
+      <button class="btn" onclick="go('dashboard')">Get Started →</button>
+      <button class="btn ghost" onclick="go('tools')">Try AI Tools</button>
+    </div>
+    <div class="card"><b>What this prototype does</b><p class="small">Content ideas, caption generation, hashtag suggestions, scheduling plans and demo analytics. Connect official TikTok integrations later for real account data.</p></div>
+  </section>
+
+  <section id="dashboard" class="section">
+    <div class="top"><div><div class="brand">Goodnews <span>Boost</span></div><small>Dashboard</small></div><div>🔔</div></div>
+    <div class="card"><div class="row"><span>Total Followers</span><span class="up">+12.6%</span></div><b style="font-size:32px">128,743</b><div class="chart"></div><p class="small">Demo data — connect an approved account integration for live data.</p></div>
+    <div class="grid">
+      <div class="stat">Views<b>2.4M</b><span class="up">+5.2%</span></div>
+      <div class="stat">Likes<b>321K</b><span class="up">+18.7%</span></div>
+      <div class="stat">Comments<b>18.7K</b><span class="up">+11.4%</span></div>
+      <div class="stat">Shares<b>24.1K</b><span class="up">+16.3%</span></div>
+    </div>
+  </section>
+
+  <section id="tools" class="section">
+    <div class="top"><div><div class="brand">AI <span>Tools</span></div><small>Ideas for your next content</small></div></div>
+    <div class="card">
+      <label>What is your video about?</label>
+      <input id="topic" class="input" placeholder="e.g. cleaning tips for a small apartment">
+      <button class="btn" onclick="generate()">Generate Caption & Hashtags ✨</button>
+    </div>
+    <div class="card result" id="result">Your AI suggestions will appear here.</div>
+    <div class="card">
+      <div class="tool"><div class="icon">✍️</div><div><b>Caption Generator</b><br><small>Create engaging captions</small></div></div>
+      <div class="tool"><div class="icon">#️⃣</div><div><b>Hashtag Ideas</b><br><small>Discover relevant tags</small></div></div>
+      <div class="tool"><div class="icon">💡</div><div><b>Content Ideas</b><br><small>Plan your next video</small></div></div>
+    </div>
+  </section>
+
+  <section id="schedule" class="section">
+    <div class="brand">Content <span>Scheduler</span></div>
+    <div class="card">
+      <input id="postTitle" class="input" placeholder="Video title">
+      <input id="postDate" class="input" type="datetime-local">
+      <button class="btn" onclick="addPost()">+ Schedule Post</button>
+    </div>
+    <div id="posts"></div>
+  </section>
+
+  <section id="analytics" class="section">
+    <div class="brand">Smart <span>Analytics</span></div>
+    <div class="tabs"><div class="tab active">Overview</div><div class="tab">Content</div><div class="tab">Audience</div></div>
+    <div class="card"><div class="row"><b>Follower Growth</b><span class="up">+12.6%</span></div><div class="chart"></div></div>
+    <div class="card"><b>Best Time to Post</b><p>Based on your future connected account data, Goodnews Boost can highlight the times when your audience is most active.</p></div>
+  </section>
+</div>
+
+<div class="nav">
+  <button class="active" onclick="go('home',this)">Home</button>
+  <button onclick="go('dashboard',this)">Dashboard</button>
+  <button onclick="go('analytics',this)">Analytics</button>
+  <button onclick="go('tools',this)">AI Tools</button>
+  <button onclick="go('schedule',this)">Schedule</button>
+</div>
+
+<script>
+function go(id, btn){
+  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+  window.scrollTo(0,0);
+}
+function generate(){
+ const t=document.getElementById('topic').value.trim()||'your TikTok video';
+ const clean=t.replace(/[.!?]/g,'');
+ document.getElementById('result').textContent=
+ `Caption idea:\n“${clean} — here are the tips you need to know 👀✨ Save this for later and follow for more!”\n\nHashtag ideas:\n#TikTokTips #ForYou #FYP #ContentCreator #Trending #${clean.split(' ')[0].replace(/[^a-z0-9]/gi,'')}\n\nHook idea:\n“Stop scrolling — this could change the way you do ${clean}.”`;
+}
+function addPost(){
+ const title=document.getElementById('postTitle').value.trim();
+ const date=document.getElementById('postDate').value;
+ if(!title||!date){alert('Enter a video title and date first.');return}
+ const p=document.createElement('div');p.className='card';
+ p.innerHTML='<b>'+escapeHtml(title)+'</b><p class="small">'+new Date(date).toLocaleString()+'</p><span class="up">Scheduled</span>';
+ document.getElementById('posts').prepend(p);
+ document.getElementById('postTitle').value='';document.getElementById('postDate').value='';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+</script>
+</body></html>
